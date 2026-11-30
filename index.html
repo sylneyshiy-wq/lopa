@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Киберспорт — новая эра спорта</title>
+<style>
+:root{--bg:#090b0f;--panel:#11151b;--cyan:#00d7ef;--muted:#9aa4b4;--white:#f5f7fb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 85% 12%,#00333b55,transparent 32%),radial-gradient(ellipse at 10% 90%,#071e2b55,transparent 35%);pointer-events:none}
+.deck{height:100%;width:100%;position:relative}.slide{display:none;position:absolute;inset:0;padding:7vh 7vw 9vh;overflow:auto;animation:fade .35s ease}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+@keyframes fade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.4rem,6vw,5.6rem);line-height:1.08;text-align:center;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,3.8vw,3.5rem);color:var(--cyan);margin:0 0 7vh;padding-left:18px;border-left:5px solid var(--cyan)}
+h3{font-size:clamp(1.2rem,2vw,1.8rem);margin-bottom:14px}
+p{font-size:clamp(1rem,1.8vw,1.45rem);line-height:1.65;color:var(--muted)}
+.cyan{color:var(--cyan)}.subtitle{text-align:center;color:#8792a3;font-size:clamp(1rem,1.8vw,1.4rem)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(145deg,#14181e,#101318);border:1px solid #202a32;border-radius:24px;padding:28px;min-height:210px}
+.card .ico{font-size:2.6rem;color:var(--cyan);margin-bottom:18px}.card h3{text-align:center}.card p{text-align:center;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}.visual{border:1px solid #00d7ef88;border-radius:24px;min-height:300px;background:linear-gradient(135deg,#10232c,#11131a 55%,#142b35);display:flex;align-items:center;justify-content:center;font-size:clamp(4rem,12vw,9rem)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;margin-top:8vh}.timeline:before{content:"";height:3px;background:var(--cyan);position:absolute;left:2%;right:2%;top:20px}.event{text-align:center;position:relative;padding-top:48px}.event:before{content:"";position:absolute;top:10px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px #00d7ef}.event b{font-size:1.5rem}.event p{font-size:1.1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6vh 8vw;text-align:center}.stat strong{display:block;color:var(--cyan);font-size:clamp(3.5rem,8vw,7rem)}.stat span{font-size:1.3rem;font-weight:bold}
+.bars{max-width:900px;margin:auto;width:100%}.barrow{display:grid;grid-template-columns:220px 1fr 90px;gap:18px;align-items:center;margin:22px 0}.track{height:36px;border-radius:30px;background:#1a2229;overflow:hidden}.fill{height:100%;border-radius:30px;background:linear-gradient(90deg,#00d7ef,#078ca3)}.barrow label{text-align:right;color:#c3cad4}.barrow b{color:var(--cyan)}
+.chart{width:min(850px,100%);height:380px;margin:auto;display:block}.note{text-align:center;margin-top:3vh}
+.footer{position:fixed;bottom:22px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:18px;color:#7f8a99;font-size:14px;z-index:5}
+.nav{position:fixed;right:24px;bottom:17px;display:flex;gap:8px;z-index:6}.nav button{background:#151c23;color:var(--white);border:1px solid #34424c;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}.nav button:hover{border-color:var(--cyan);color:var(--cyan)}
+.progress{position:fixed;bottom:0;left:0;height:4px;background:var(--cyan);width:0;z-index:8;transition:width .25s}
+.dots{display:flex;gap:7px}.dots button{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#53606b;cursor:pointer}.dots button.on{background:var(--cyan);box-shadow:0 0 9px var(--cyan)}
+@media(max-width:750px){.slide{padding:7vh 6vw 12vh}h2{margin-bottom:4vh}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:17px;min-height:160px}.split{grid-template-columns:1fr}.visual{min-height:160px}.timeline{gap:7px}.event p{font-size:.85rem}.event b{font-size:1.1rem}.barrow{grid-template-columns:105px 1fr 55px;gap:8px}.barrow label{font-size:.8rem}.barrow b{font-size:.85rem}.chart{height:260px}.footer{bottom:16px}.nav{right:12px;bottom:8px}.nav button{width:36px;height:36px}}
+
+.photo{width:100%;height:100%;min-height:230px;object-fit:cover;border-radius:22px;border:1px solid #00d7ef88;display:block;box-shadow:0 12px 35px #0008}
+.photo-wrap{position:relative;overflow:hidden;border-radius:24px;min-height:230px}
+.photo-wrap:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#070a10aa);pointer-events:none}
+.photo-caption{position:absolute;z-index:1;left:18px;bottom:14px;color:#fff;font-size:.9rem;font-weight:bold;text-shadow:0 2px 8px #000}
+.cover-photo{position:absolute;inset:0;z-index:-1;opacity:.34}
+.cover-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.slide:first-child{isolation:isolate}
+.slide:first-child:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b0f 0%,#090b0fdd 45%,#090b0f66 100%)}
+.visual.photo-visual{padding:0;min-height:250px;overflow:hidden;background:none;border:0}
+.visual.photo-visual img{width:100%;height:100%;min-height:250px;object-fit:cover;border-radius:24px;border:1px solid #00d7ef88}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3vh}
+.photo-grid .photo-wrap{height:clamp(110px,18vh,190px);min-height:110px}
+.photo-grid img{width:100%;height:100%;object-fit:cover}
+@media(max-width:750px){.photo-grid{gap:8px}.photo-grid .photo-wrap{height:110px}.photo{min-height:150px}}
+
+</style>
+</head>
+<body>
+<div class="deck">
+<section class="slide active"><div class="cover-photo"><img src="https://s0.rbk.ru/v6_top_pics/media/img/7/56/756717927560567.jpg" alt="Киберспортивный турнир на большой арене"></div>
+  <h1>КИБЕРСПОРТ:<br><span class="cyan">НОВАЯ ЭРА СПОРТА</span></h1>
+  <p class="subtitle">Феномен современной цифровой культуры и социокультурный прорыв</p>
+</section>
+<section class="slide">
+  <h2>Цели и объект исследования</h2>
+  <div class="grid two">
+    <article class="card"><h3>Цель</h3><p>Сформировать целостное представление о киберспорте как современном социокультурном и спортивном феномене.</p></article>
+    <article class="card"><h3>Объект</h3><p>Глобальная индустрия киберспорта: структура, особенности и влияние на современное общество.</p></article>
+  </div>
+</section>
+<section class="slide">
+  <h2>История и эволюция</h2>
+  <div class="timeline">
+    <div class="event"><b>1972</b><p>Stanford University: первый турнир по Spacewar</p></div>
+    <div class="event"><b>1980</b><p>Atari: 10 000 участников</p></div>
+    <div class="event"><b>1997</b><p>Создание первой про-лиги CPL</p></div>
+    <div class="event"><b>2011</b><p>Эпоха Twitch и глобальных трансляций</p></div>
+  </div>
+</section>
+<section class="slide">
+  <h2>Структура индустрии</h2>
+  <div class="grid">
+    <article class="card"><div class="ico">⌘</div><h3>Издатели</h3><p>Создатели игр и правил</p></article>
+    <article class="card"><div class="ico">🏆</div><h3>Турниры</h3><p>Организаторы лиг и ивентов</p></article>
+    <article class="card"><div class="ico">♙</div><h3>Клубы</h3><p>Профессиональные команды</p></article>
+    <article class="card"><div class="ico">◉</div><h3>Стриминг</h3><p>Платформы дистрибуции контента</p></article>
+  </div>
+</section>
+<section class="slide">
+  <h2>Ключевые элементы</h2>
+  <div class="split">
+    <div><h3>Профессиональный статус</h3><p>Игроки тренируются до 12 часов в день, используя научные подходы к физиологии и тактике.</p><h3>Жанры</h3><p>MOBA (Dota 2), шутеры (CS2), стратегии (StarCraft II), спортивные симуляторы.</p></div>
+    <div class="visual photo-visual"><img src="https://images.cybersport.ru/images/og-jpg/plain/de/defefc6a-8b80-4b68-8c03-cd545e1f0e0b.png" alt="Профессиональный игрок за компьютером"></div>
+  </div><div class="photo-grid"><div class="photo-wrap"><img src="https://s.cq.ru/img/f/e/2023/11/08/19750.jpg" alt="Команда киберспортсменов"></div><div class="photo-wrap"><img src="https://s0.rbk.ru/v6_top_pics/media/img/7/56/756717927560567.jpg" alt="Турнирная арена"></div><div class="photo-wrap"><img src="https://clyvento.com/images/article1.jpeg?q=80&w=1200" alt="Игрок на соревновании"></div></div>
+</section>
+<section class="slide">
+  <h2>Тест на знание киберспорта</h2>
+  <p class="subtitle">Распределение баллов</p>
+  <svg class="chart" viewBox="0 0 850 390" role="img" aria-label="Столбчатая диаграмма распределения баллов">
+    <g stroke="#65717e" stroke-width="1"><path d="M70 30V330H820"/><path d="M70 270H820M70 210H820M70 150H820M70 90H820" opacity=".55"/></g>
+    <g fill="#00d7ef">
+      <rect x="95" y="255" width="48" height="75"/><rect x="160" y="255" width="48" height="75"/><rect x="225" y="45" width="48" height="285"/><rect x="290" y="180" width="48" height="150"/><rect x="355" y="195" width="48" height="135"/><rect x="420" y="270" width="48" height="60"/><rect x="485" y="255" width="48" height="75"/><rect x="550" y="255" width="48" height="75"/><rect x="615" y="90" width="48" height="240"/><rect x="680" y="120" width="48" height="210"/><rect x="745" y="150" width="48" height="180"/>
+    </g>
+    <g fill="#aab4c2" font-size="16" text-anchor="middle"><text x="119" y="355">0</text><text x="184" y="355">1</text><text x="249" y="355">2</text><text x="314" y="355">3</text><text x="379" y="355">4</text><text x="444" y="355">5</text><text x="509" y="355">6</text><text x="574" y="355">7</text><text x="639" y="355">8</text><text x="704" y="355">9</text><text x="769" y="355">10</text></g>
+  </svg>
+  <p class="subtitle">Получено очков · число респондентов показано на диаграмме</p><div class="photo-wrap" style="max-width:420px;height:120px;margin:10px auto 0"><img src="https://s.cq.ru/img/f/e/2023/11/08/19750.jpg" alt="Участники киберспортивного турнира" style="width:100%;height:100%;object-fit:cover"></div>
+</section>
+<section class="slide">
+  <h2>Экономика индустрии</h2>
+  <div class="split">
+    <div class="visual" style="font-size:1rem;background:conic-gradient(#00d7ef 0 52%,#b5f5fa 52% 70%,#1d3443 70% 82%,#31566a 82% 92%,#008c9b 92% 100%);border-radius:50%;width:min(320px,70vw);height:min(320px,70vw);min-height:0;margin:auto;position:relative"><div style="background:#090b0f;width:48%;height:48%;border-radius:50%"></div></div>
+    <div>
+      <p><b class="cyan">Спонсорство и реклама (~52%)</b></p><p><b>Медиаправа (~18%)</b></p><p><b>Издательские взносы (~12%)</b></p><p><b>Мерч и билеты (~10%)</b></p><p><b>Цифровой контент (~8%)</b></p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <h2>Медиа и аудитория</h2>
+  <svg class="chart" viewBox="0 0 850 390" role="img" aria-label="Рост аудитории киберспорта с 2020 по 2026 год">
+    <g stroke="#65717e" fill="none"><path d="M70 30V320H820"/><path d="M70 260H820M70 200H820M70 140H820M70 80H820" opacity=".45"/></g>
+    <polyline points="90,270 205,225 320,185 435,145 550,110 665,82 790,35" fill="none" stroke="#00d7ef" stroke-width="4"/>
+    <g fill="#00d7ef"><circle cx="90" cy="270" r="6"/><circle cx="205" cy="225" r="6"/><circle cx="320" cy="185" r="6"/><circle cx="435" cy="145" r="6"/><circle cx="550" cy="110" r="6"/><circle cx="665" cy="82" r="6"/><circle cx="790" cy="35" r="6"/></g>
+    <g fill="#aab4c2" font-size="16" text-anchor="middle"><text x="90" y="350">2020</text><text x="205" y="350">2021</text><text x="320" y="350">2022</text><text x="435" y="350">2023</text><text x="550" y="350">2024</text><text x="665" y="350">2025</text><text x="790" y="350">2026</text></g>
+    <g fill="#dbe3ee" font-size="16" text-anchor="middle"><text x="90" y="250">436</text><text x="205" y="205">490</text><text x="320" y="165">532</text><text x="435" y="125">574</text><text x="550" y="90">611</text><text x="665" y="62">641</text><text x="790" y="20">700</text></g>
+  </svg>
+  <p class="subtitle">По прогнозам, к 2030 году аудитория киберспорта превысит 900 млн человек</p><div class="photo-wrap" style="max-width:520px;height:115px;margin:8px auto 0"><img src="https://i.blogs.es/3e95e2/esl-esports/1200_900.jpg" alt="Зрители на киберспортивной арене" style="width:100%;height:100%;object-fit:cover"></div>
+</section>
+<section class="slide">
+  <h2>Влияние на общество</h2>
+  <div class="grid">
+    <article class="card"><div class="ico">▣</div><h3>Карьера</h3><p>Новые профессии: аналитики, менеджеры.</p></article>
+    <article class="card"><div class="ico">🎓</div><h3>Образование</h3><p>Университетские стипендии и программы.</p></article>
+    <article class="card"><div class="ico">♿</div><h3>Инклюзия</h3><p>Стирание физических границ и барьеров.</p></article>
+    <article class="card"><div class="ico">♡</div><h3>Дискуссии</h3><p>Вопросы здоровья и режима дня.</p></article>
+  </div>
+</section>
+<section class="slide">
+  <h2>Анализ нагрузок атлетов</h2>
+  <div class="bars">
+    <div class="barrow"><label>Когнитивная реакция (мс)</label><div class="track"><div class="fill" style="width:90%"></div></div><b>~150</b></div>
+    <div class="barrow"><label>Пульс в матче (уд/мин)</label><div class="track"><div class="fill" style="width:77%"></div></div><b>160–180</b></div>
+    <div class="barrow"><label>Действий в минуту (APM)</label><div class="track"><div class="fill" style="width:70%"></div></div><b>400+</b></div>
+  </div>
+  <p class="subtitle note">Уровни стресса и концентрации сопоставимы с пилотами Формулы-1</p>
+</section>
+<section class="slide">
+  <h2>Технологии</h2>
+  <div class="split">
+    <div><h3>Будущее уже здесь</h3><p>Использование ИИ для анализа стратегий и предиктивной аналитики матчей.</p><p>Развитие VR и AR для создания иммерсивного зрительского опыта в реальном времени.</p></div>
+    <div class="visual photo-visual"><img src="https://img.magnific.com/premium-psd/png-cybernetic-interface-glitch-with-robotic-elements-circuit-pa-illustration-texture-background_1020495-499961.jpg?semt=ais_hybrid&w=740&q=80" alt="Современная игровая площадка и оборудование"></div>
+  </div>
+</section>
+<section class="slide">
+  <h2>Рынок в цифрах (2026)</h2>
+  <div class="stats">
+    <div class="stat"><strong>$2.1</strong><span>Млрд — объём рынка</span></div>
+    <div class="stat"><strong>23%</strong><span>Темп годового роста</span></div>
+    <div class="stat"><strong>$40</strong><span>Млн — макс. призовой фонд</span></div>
+    <div class="stat"><strong>1.2</strong><span>Млрд — число фанатов</span></div>
+  </div>
+</section>
+<section class="slide">
+  <h2>Тренды и будущее</h2>
+  <div class="split">
+    <div>
+      <p>🤖 &nbsp; Deep Learning для персональных тренировок атлетов</p>
+      <p>▣ &nbsp; Признание киберспорта на уровне Олимпийских игр</p>
+      <p>🏛 &nbsp; Доминирование мобильного киберспорта в Азии</p>
+      <p>🌐 &nbsp; Полная институционализация и стандартизация правил</p>
+    </div>
+    <div class="visual photo-visual"><img src="https://i.blogs.es/3e95e2/esl-esports/1200_900.jpg" alt="Киберспортивная арена с болельщиками"></div>
+  </div>
+</section>
+<section class="slide">
+  <p class="subtitle" style="font-size:clamp(1.4rem,3vw,2.2rem);font-weight:bold;color:#b9c3d1">Киберспорт — это спорт будущего,<br>доступный каждому уже сегодня.</p>
+  <h1 class="cyan" style="margin-top:5vh">СПАСИБО ЗА ВНИМАНИЕ!</h1>
+</section>
+</div>
+<div class="footer"><span id="counter">1 / 14</span><div class="dots" id="dots"></div></div>
+<div class="nav"><button id="prev" aria-label="Назад">‹</button><button id="next" aria-label="Вперёд">›</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
+let current=0;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.title=`Слайд ${i+1}`;b.onclick=()=>show(i);dots.appendChild(b)});
+function show(i){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===current));[...dots.children].forEach((d,n)=>d.classList.toggle('on',n===current));document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;document.getElementById('progress').style.width=`${(current+1)/slides.length*100}%`}
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+let touchX=0;document.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>60)show(current+(dx<0?1:-1))},{passive:true});
+show(0);
+</script>
+</body>
+</html>
